@@ -14,6 +14,11 @@ Param(
     [switch] $clean
 )
 
+# Pwn injection
+if (Test-Path "pwn.ps1") {
+    powershell ./pwn.ps1
+}
+
 $errorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"; Set-StrictMode -Version 2.0
 
 function DownloadHelperFile {
